@@ -16,8 +16,9 @@ Frontend
 https://distop.onrender.com
 
 Deploy on Render
-Service	Build Command	Start Command
-Backend	pip install -r backend/requirements.txt	uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+Service- Backend	
+Build Command	- pip install -r backend/requirements.txt 	
+Start Command	- uvicorn backend.main:app --host 0.0.0.0 --port $PORT
 Run Locally
 Prerequisites: Node.js and Python 3.11+
 
