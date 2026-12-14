@@ -14,6 +14,7 @@ Backend
 https://distop-backend.onrender.com
 Frontend	
 https://distop.onrender.com
+
 Deploy on Render
 Service	Build Command	Start Command
 Backend	pip install -r backend/requirements.txt	uvicorn backend.main:app --host 0.0.0.0 --port $PORT
