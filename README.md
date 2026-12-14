@@ -1,20 +1,26 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+Run and deploy your app
+This app is already hosted and live on Render.
 
-# Run and deploy your AI Studio app
+Architecture
+The project has two parts, deployed as separate services on 
+Render
+:
 
-This contains everything you need to run your app locally.
+Frontend — React + Vite + Tailwind. Talks to the backend through relative /api/... routes.
+Backend — FastAPI (Python). Runs the ABSA sentiment model locally with Hugging Face transformers, so it needs no external AI API key.
+URLs
+Service	URL
+Backend	
+https://distop-backend.onrender.com
+Frontend	
+https://distop.onrender.com
+Deploy on Render
+Service	Build Command	Start Command
+Backend	pip install -r backend/requirements.txt	uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+Run Locally
+Prerequisites: Node.js and Python 3.11+
 
-View your app in AI Studio: https://ai.studio/apps/5407ed25-3fff-4bb0-b118-892f55797ec2
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Install frontend dependencies: npm install
+Install backend dependencies: pip install -r backend/requirements.txt
+Start the frontend: npm run dev
+The backend loads its model from Hugging Face on first run, so the first startup takes longer than the ones after it.
